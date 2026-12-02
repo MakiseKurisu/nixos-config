@@ -76,6 +76,19 @@
     };
   };
 
+  # OpenWrt in Incus provides DNS and DHCP after the bridges finish STP convergence.
+  # Keep retrying through that delay instead of gating boot on network-online.target.
+  systemd.services = {
+    nginx.unitConfig.StartLimitIntervalSec = lib.mkForce 0;
+    upsd = {
+      unitConfig.StartLimitIntervalSec = lib.mkForce 0;
+      serviceConfig = {
+        Restart = "on-failure";
+        RestartSec = "10s";
+      };
+    };
+  };
+
   power.ups = {
     enable = true;
     mode = "netserver";
