@@ -26,7 +26,7 @@
         ;
     })
     (import ../../../modules/openwrt/router.nix {
-      inherit arch release;
+      inherit lib arch release;
     })
     (import ../../../modules/openwrt/proxy.nix {
       inherit lib service_ip inputs;

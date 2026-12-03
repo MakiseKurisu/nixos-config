@@ -1,4 +1,5 @@
 {
+  lib,
   arch,
   release,
   ...
@@ -64,6 +65,7 @@
         service ddns start
       )&
     '';
+    "nlbwmon/protocols".text = lib.readFile ./nlbwmon.protocols;
   };
 
   uci = {
@@ -78,7 +80,7 @@
             database_generations = 12;
             database_interval = 1;
             database_limit = 100000;
-            protocol_database = "/usr/share/nlbwmon/protocols";
+            protocol_database = "/etc/nlbwmon/protocols";
             database_compress = true;
             local_network = [
               "192.168.0.0/16"
