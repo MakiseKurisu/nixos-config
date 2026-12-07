@@ -1,4 +1,5 @@
 {
+  lib,
   tun_name,
   subnet,
   proxy_ip,
@@ -22,15 +23,24 @@
         address: ${proxy_ip}
         udp: udp
         mark: ${toString proxy_mark}
-    '';
-    "rc.local".text = ''
-      /usr/bin/hev-socks5-tunnel /etc/proxy/${tun_name}.yaml &
-      /usr/bin/hev-socks5-tunnel /etc/proxy/${tun_name}.yaml &
+      misc:
+        log-file: stderr
+        log-level: warn
     '';
   };
 
   uci = {
     settings = {
+      hev-socks5-tunnel.instance = {
+        "${tun_name}_queue0" = {
+          enabled = 1;
+          conffile = "/etc/proxy/${tun_name}.yaml";
+        };
+        "${tun_name}_queue1" = {
+          enabled = 1;
+          conffile = "/etc/proxy/${tun_name}.yaml";
+        };
+      };
       https-dns-proxy = {
         https-dns-proxy = [
           {

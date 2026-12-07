@@ -1,4 +1,5 @@
 {
+  lib,
   service_ip,
   ...
 }:
@@ -14,6 +15,7 @@
     ./wwan0.nix
     ./pppoe.nix
     (import ./socks5-tunnel.nix {
+      inherit lib;
       tun_name = "tun0";
       subnet = 50;
       proxy_ip = "192.168.9.4";
@@ -23,6 +25,7 @@
       route_mark = 600;
     })
     (import ./socks5-tunnel.nix {
+      inherit lib;
       tun_name = "tun1";
       subnet = 51;
       proxy_ip = service_ip;
@@ -32,6 +35,7 @@
       route_mark = 601;
     })
     (import ./socks5-tunnel.nix {
+      inherit lib;
       tun_name = "tun2";
       subnet = 52;
       proxy_ip = "10.0.21.1";
@@ -41,6 +45,7 @@
       route_mark = 602;
     })
     (import ./socks5-tunnel.nix {
+      inherit lib;
       tun_name = "tun3";
       subnet = 53;
       proxy_ip = "192.168.2.3";

@@ -35,7 +35,7 @@
       inherit service_ip;
     })
     (import ../../../modules/openwrt/networks {
-      inherit service_ip;
+      inherit lib service_ip;
     })
 
     ./config.nix
