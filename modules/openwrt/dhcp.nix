@@ -49,6 +49,8 @@
               "/*.mcdn.bilivideo.cn/"
               "/*.szbdyd.com/"
               "/use-application-dns.net/"
+              "/wpad/"
+              "/isatap/"
             ];
             server = [
               "/protoducer.com/192.168.9.6"
