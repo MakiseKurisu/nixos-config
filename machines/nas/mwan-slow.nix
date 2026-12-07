@@ -9,6 +9,8 @@ let
   hostStateVersion = config.system.stateVersion;
 in
 {
+  users.groups.aria2.gid = config.ids.gids.aria2;
+
   containers = {
     mwan-slow = {
       autoStart = true;
