@@ -95,6 +95,7 @@
         '';
       }))
       discord
+      e2fsprogs
       element-desktop
       ente-auth
       feishu
