@@ -211,6 +211,11 @@
               idle_inhibit = "fullscreen";
             }
             {
+              # Kitty can restore a maximized window from its cache.
+              match.class = "^kitty$";
+              suppress_event = "maximize";
+            }
+            {
               match = {
                 class = "^(com-eteks-sweethome3d-SweetHome3DBootstrap)$";
                 title = "^(win1)$";
