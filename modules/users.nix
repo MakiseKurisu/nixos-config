@@ -266,83 +266,89 @@
             enable = true;
             enableMcpIntegration = true;
             settings = {
-              autoupdate = false;
+              update = "disable";
               lsp = true;
               model = "xiaomi-token-plan-cn/mimo-v2.6-pro";
-              mcp = {
+              mcp.servers = {
                 ghidra = {
                   type = "local";
                   command = [
                     (lib.getExe inputs'.pkgs.pr-ghidra-mcp.ghidra-mcp)
                   ];
-                  enabled = true;
+                  disabled = false;
                 };
                 godot = {
                   type = "local";
                   command = [
                     (lib.getExe inputs'.pkgs.godot-mcp)
                   ];
-                  enabled = true;
+                  disabled = false;
                 };
-                # konnect = {
-                #   type = "local";
-                #   command = [
-                #     "/home/excalibur/.local/share/kicad/10.0/3rdparty/plugins/com_github_mixelpixx_konnect/bin/konnect"
-                #   ];
-                #   enabled = true;
-                #   environment = {
-                #     RUST_LOG = "info";
-                #   };
-                # };
+                konnect = {
+                  type = "local";
+                  command = [
+                    "/home/excalibur/.local/share/kicad/10.0/3rdparty/plugins/com_github_mixelpixx_konnect/bin/konnect"
+                  ];
+                  disabled = true;
+                  environment = {
+                    RUST_LOG = "info";
+                  };
+                };
               };
-              plugin = [
+              plugins = [
                 "@mohak34/opencode-notifier@latest"
                 "oh-my-opencode-slim"
                 "opencode-mem"
                 "opencode-pty"
                 "opencode-wakatime"
               ];
-              provider = {
+              providers = {
                 deepseek = {
-                  options = {
+                  settings = {
                     baseURL = "http://sub2api.vamrs.org:8080/v1";
                     headerTimeout = 60000;
                     chunkTimeout = 60000;
+                    transport = "http";
                   };
                 };
                 kimi-for-coding = {
-                  options = {
+                  settings = {
                     baseURL = "http://sub2api.vamrs.org:8080/v1";
                     headerTimeout = 60000;
                     chunkTimeout = 60000;
+                    transport = "http";
                   };
                 };
                 moonshotai-cn = {
-                  options = {
+                  settings = {
                     baseURL = "http://sub2api.vamrs.org:8080/v1";
                     headerTimeout = 60000;
                     chunkTimeout = 60000;
+                    transport = "http";
                   };
                 };
                 openai = {
-                  options = {
+                  settings = {
                     baseURL = "http://sub2api.vamrs.org:8080/v1";
                     headerTimeout = 60000;
                     chunkTimeout = 60000;
+                    transport = "http";
                   };
                 };
                 xai = {
-                  options = {
+                  settings = {
                     baseURL = "http://sub2api.vamrs.org:8080/v1";
                     headerTimeout = 60000;
                     chunkTimeout = 60000;
+                    transport = "http";
                   };
                 };
                 xiaomi-token-plan-cn = {
-                  options = {
+                  settings = {
                     baseURL = "http://sub2api.vamrs.org:8080/v1";
                     headerTimeout = 60000;
                     chunkTimeout = 60000;
+                    transport = "http";
                   };
                 };
               };
