@@ -35,11 +35,11 @@
     { pkgs, ... }:
     {
       wayland.windowManager.hyprland = {
-        settings = {
-          exec-once = [
-            #"[workspace 13 silent] waydroid first-launch"
-          ];
-        };
+        extraConfig = ''
+          -- hl.on("hyprland.start", function()
+          --   hl.exec_cmd("waydroid first-launch", { workspace = "13 silent" })
+          -- end)
+        '';
       };
     };
 }

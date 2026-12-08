@@ -10,18 +10,39 @@
   home-manager.users.excalibur =
     { pkgs, ... }:
     {
-      wayland.windowManager.hyprland.settings = {
-        bindl = [
-          ",switch:off:Lid Switch,exec,brightnessctl --device 'tpacpi::kbd_backlight' set 100%"
-        ];
-        exec-once = [
-          "brightnessctl --device 'tpacpi::kbd_backlight' set 100%"
-        ];
-        workspace = [
-          "r[1-20], monitor:eDP-1"
-          "2, monitor:eDP-1, default:yes"
-          "30, monitor:HDMI-A-3, default:yes"
-        ];
+      wayland.windowManager.hyprland = {
+        settings = {
+          bind = [
+            {
+              _args = [
+                "switch:off:Lid Switch"
+                (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"brightnessctl --device 'tpacpi::kbd_backlight' set 100%\")")
+                { locked = true; }
+              ];
+            }
+          ];
+          workspace_rule = [
+            {
+              workspace = "r[1-20]";
+              monitor = "eDP-1";
+            }
+            {
+              workspace = "2";
+              monitor = "eDP-1";
+              default = true;
+            }
+            {
+              workspace = "30";
+              monitor = "HDMI-A-3";
+              default = true;
+            }
+          ];
+        };
+        extraConfig = ''
+          hl.on("hyprland.start", function()
+            hl.exec_cmd("brightnessctl --device 'tpacpi::kbd_backlight' set 100%")
+          end)
+        '';
       };
     };
 

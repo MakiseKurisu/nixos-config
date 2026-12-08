@@ -129,15 +129,28 @@
       home.stateVersion = "22.11";
       wayland.windowManager.hyprland = {
         settings = {
-          exec-once = [
-            "brightnessctl --device intel_backlight set 30%"
-          ];
-          workspace = [
-            "r[1-20], monitor:LVDS-1"
-            "2, monitor:LVDS-1, default:yes"
-            "30, monitor:HDMI-A-1, default:yes"
+          workspace_rule = [
+            {
+              workspace = "r[1-20]";
+              monitor = "LVDS-1";
+            }
+            {
+              workspace = "2";
+              monitor = "LVDS-1";
+              default = true;
+            }
+            {
+              workspace = "30";
+              monitor = "HDMI-A-1";
+              default = true;
+            }
           ];
         };
+        extraConfig = ''
+          hl.on("hyprland.start", function()
+            hl.exec_cmd("brightnessctl --device intel_backlight set 30%")
+          end)
+        '';
       };
     };
 

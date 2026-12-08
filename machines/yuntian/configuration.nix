@@ -129,20 +129,37 @@
           };
         };
       };
-      wayland.windowManager.hyprland.settings = {
-        exec-once = [
-          "${pkgs.xrdb}/bin/xrdb -merge <${pkgs.writeText "Xresources" ''
-            Xft.dpi: 144
-          ''}"
-        ];
-        workspace = [
-          "r[1-20], monitor:DP-1"
-          "2, monitor:DP-1, default:yes"
-          "30, monitor:DP-2, default:yes"
-        ];
-        xwayland = {
-          force_zero_scaling = true;
+      wayland.windowManager.hyprland = {
+        settings = {
+          workspace_rule = [
+            {
+              workspace = "r[1-20]";
+              monitor = "DP-1";
+            }
+            {
+              workspace = "2";
+              monitor = "DP-1";
+              default = true;
+            }
+            {
+              workspace = "30";
+              monitor = "DP-2";
+              default = true;
+            }
+          ];
+          config = {
+            xwayland = {
+              force_zero_scaling = true;
+            };
+          };
         };
+        extraConfig = ''
+          hl.on("hyprland.start", function()
+            hl.exec_cmd("${pkgs.xrdb}/bin/xrdb -merge <${pkgs.writeText "Xresources" ''
+              Xft.dpi: 144
+            ''}")
+          end)
+        '';
       };
     };
 

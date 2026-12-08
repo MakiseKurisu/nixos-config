@@ -60,10 +60,21 @@
         };
       };
       wayland.windowManager.hyprland.settings = {
-        workspace = [
-          "r[1-20], monitor:DP-2"
-          "2, monitor:DP-2, default:yes"
-          "30, monitor:DP-3, default:yes"
+        workspace_rule = [
+          {
+            workspace = "r[1-20]";
+            monitor = "DP-2";
+          }
+          {
+            workspace = "2";
+            monitor = "DP-2";
+            default = true;
+          }
+          {
+            workspace = "30";
+            monitor = "DP-3";
+            default = true;
+          }
         ];
       };
     };
