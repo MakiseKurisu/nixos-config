@@ -185,7 +185,9 @@
             enableVteIntegration = true;
             bashrcExtra = ''
               picocom() {
-                env picocom -b ''${1:-1500000} /dev/ttyUSB0
+                local baud="''${1:-1500000}"
+                shift
+                env picocom -b "$baud" /dev/ttyUSB0 "$@"
               }
               flashrom() {
                 env flashrom -p ch347_spi:spispeed=15M -w "$@"
