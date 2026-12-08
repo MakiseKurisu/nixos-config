@@ -2,9 +2,9 @@
   description = "NixOS configurations";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -20,7 +20,7 @@
     };
 
     omniflake = {
-      url = "github:fzakaria/omniflake";
+      url = "https://mirror.sjtu.edu.cn/omniflake/flake.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     secrets = {
@@ -38,7 +38,6 @@
     };
 
     # Work In Progress PRs
-    pr-mmdebstrap.url = "github:MakiseKurisu/nixpkgs/mmdebstrap";
     pr-mdevctl.url = "github:MakiseKurisu/nixpkgs/2db3f670641f422ebdd5ed5d1a071565742a1f2f";
     pr-pico-rpa.url = "github:MakiseKurisu/nixpkgs/pico-rpa";
     pr-ghidra-mcp.url = "github:RadxaYuntian/nixpkgs/ghidra-mcp";

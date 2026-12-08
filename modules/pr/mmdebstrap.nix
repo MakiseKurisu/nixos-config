@@ -19,3 +19,18 @@
     "${inputs.pr-mmdebstrap}/nixos/modules/programs/apt.nix"
   ];
 }
+# example:
+# environment = {
+#   systemPackages = with pkgs; [
+#     pr-mmdebstrap.mmdebstrap
+#   ];
+# };
+# programs = {
+#   apt = {
+#     enable = false;
+#     package = pkgs.pr-mmdebstrap.apt;
+#     keyringPackages = with pkgs; [
+#       pr-mmdebstrap.debian-archive-keyring
+#     ];
+#   };
+# };

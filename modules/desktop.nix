@@ -9,7 +9,6 @@
 
 {
   imports = [
-    ./pr/mmdebstrap.nix
     ./pr/ghidra-mcp.nix
     ./pr/vscode-jsonnet.nix
     ./hyprland.nix
@@ -18,9 +17,6 @@
   ];
 
   boot = {
-    extraModulePackages = with config.boot.kernelPackages; [
-      ch9344
-    ];
     binfmt = {
       preferStaticEmulators = true;
       emulatedSystems = [
@@ -88,7 +84,6 @@
       dbeaver-bin
       deploy-rs
       devcontainer
-      devenv
       (nur.repos.jeffguorg.dingtalk.overrideAttrs (previous: {
         postFixup = (previous.postFixup or "") + ''
           echo "9.9.99-Release.9999999" > $out/version
@@ -141,9 +136,7 @@
       lmms
       mako
       mattermost-desktop
-      pr-mmdebstrap.mmdebstrap
       mob
-      moonlight-qt
       musescore
       muse-sounds-manager
       inputs.omniflake.flakes.nixpkgs-multiverse.packages.${pkgs.stdenv.hostPlatform.system}.mvs
@@ -176,31 +169,20 @@
       piper
       protonplus
       pwvucontrol
-      mvs.tip.qq
+      # qq
       remmina
       sc-controller
       selectdefaultapplication
       shotcut
       (lib.mkIf (pkgs.stdenv.hostPlatform.system == "x86_64-linux") slack)
       slurp
-      solaar
       sops
-      sweethome3d.application
+      sweethome3d
       telegram-desktop
       teams-for-linux
       ventoy-full
       virt-viewer
-      vlc
-      (symlinkJoin {
-        name = "wechat-${wechat.version}";
-        paths = [ wechat ];
-        nativeBuildInputs = [ makeWrapper ];
-        postBuild = ''
-          # Resolve symbols before WeChat protects a page shared with its GOT.
-          wrapProgram "$out/bin/wechat" --set LD_BIND_NOW 1
-        '';
-        inherit (wechat) meta;
-      })
+      # wechat
       wemeet
       wev
       wlgreet
@@ -291,15 +273,10 @@
       enable = true;
       binfmt = true;
     };
-    apt = {
-      enable = true;
-      package = pkgs.pr-mmdebstrap.apt;
-      keyringPackages = with pkgs; [
-        pr-mmdebstrap.debian-archive-keyring
-      ];
-    };
     bash.blesh.enable = true;
     dconf.enable = true;
+    devenv.enable = true;
+    entropy.enable = true;
     firefox.enable = true;
     gamemode = {
       enable = true;
@@ -309,11 +286,18 @@
       capSysNice = true;
     };
     gnupg.agent = {
-      pinentryPackage = pkgs.pinentry-gtk2;
+      pinentryPackage = pkgs.pinentry-qt;
     };
-    regreet.enable = true;
     hyprland.enable = true;
+    moonlight-qt = {
+      enable = true;
+      capSysNice = true;
+    };
     seahorse.enable = true;
+    solaar = {
+      enable = true;
+      userService.enable = true;
+    };
     steam = {
       enable = (pkgs.stdenv.hostPlatform.system == "x86_64-linux");
       package = pkgs.steam.override {
@@ -344,6 +328,7 @@
     };
     system-config-printer.enable = true;
     virt-manager.enable = true;
+    vlc.enable = true;
     wireshark = {
       enable = true;
       package = pkgs.wireshark;
@@ -370,12 +355,18 @@
   };
 
   services = {
-    ananicy.enable = true;
+    ananicy = {
+      enable = true;
+      package = pkgs.ananicy-cpp;
+      rulesProvider = pkgs.ananicy-cpp;
+    };
     aria2 = {
       enable = true;
       rpcSecretFile = pkgs.writeText "aria2-rpc-token.txt" "P3TERX";
     };
     blueman.enable = true;
+    bootvine.enable = true;
+    displayManager.regreet.enable = true;
     envfs.enable = true;
     flatpak.enable = true;
     fwupd.enable = true;
@@ -386,7 +377,7 @@
           let
             greetdConfig = pkgs.writeText "greetd-config.lua" ''
               hl.on("hyprland.start", function () 
-                hl.exec_cmd("${lib.getExe config.programs.regreet.package}; hyprctl dispatch exit")
+                hl.exec_cmd("${lib.getExe config.services.displayManager.regreet.package}; hyprctl dispatch exit")
               end)
               hl.animation({ leaf = "global", enabled = false })
               hl.config({
@@ -439,7 +430,6 @@
         support32Bit = true;
       };
       pulse.enable = true;
-      jack.enable = true;
     };
     printing = {
       enable = true;

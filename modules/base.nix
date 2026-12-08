@@ -64,8 +64,11 @@
         "electron-41.10.7"
         "intel-media-sdk-23.2.2"
         "openssl-1.1.1w"
-        "ventoy-1.1.12"
+        "ventoy-1.1.18"
       ];
+      problems.handlers = {
+        "gtk+".broken = "warn";
+      };
     };
   };
 
@@ -102,10 +105,11 @@
       enable = lib.mkDefault true;
       nssmdns4 = true;
       openFirewall = true;
-      publish = {
-        enable = true;
-        addresses = true;
-        domain = true;
+      settings = {
+        publish = {
+          publish-addresses = true;
+          publish-domain = true;
+        };
       };
     };
     smartd.enable = true;

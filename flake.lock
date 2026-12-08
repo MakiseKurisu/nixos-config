@@ -4,15 +4,13 @@
       "locked": {
         "lastModified": 1767039857,
         "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
-        "owner": "edolstra",
-        "repo": "flake-compat",
         "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
-        "type": "github"
+        "type": "git",
+        "url": "https://mirror.sjtu.edu.cn/git/nix-flakes/edolstra/flake-compat.git"
       },
       "original": {
-        "owner": "edolstra",
-        "repo": "flake-compat",
-        "type": "github"
+        "type": "git",
+        "url": "https://mirror.sjtu.edu.cn/git/nix-flakes/edolstra/flake-compat.git"
       }
     },
     "flake-parts": {
@@ -22,15 +20,13 @@
       "locked": {
         "lastModified": 1787559586,
         "narHash": "sha256-onL0VLf9vPllmT0H/OlURIU5r5t5WIEl7t4tVNKT0Nw=",
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
         "rev": "9d0d87172c374f89da73c1cfe6d81ae62feac1f1",
-        "type": "github"
+        "type": "git",
+        "url": "https://mirror.sjtu.edu.cn/git/nix-flakes/hercules-ci/flake-parts.git"
       },
       "original": {
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "type": "github"
+        "type": "git",
+        "url": "https://mirror.sjtu.edu.cn/git/nix-flakes/hercules-ci/flake-parts.git"
       }
     },
     "flake-utils": {
@@ -40,15 +36,13 @@
       "locked": {
         "lastModified": 1731533236,
         "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
-        "owner": "numtide",
-        "repo": "flake-utils",
         "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
-        "type": "github"
+        "type": "git",
+        "url": "https://mirror.sjtu.edu.cn/git/nix-flakes/numtide/flake-utils.git"
       },
       "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "type": "github"
+        "type": "git",
+        "url": "https://mirror.sjtu.edu.cn/git/nix-flakes/numtide/flake-utils.git"
       }
     },
     "gfwlist2dnsmasq": {
@@ -74,16 +68,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1792818383,
-        "narHash": "sha256-199i7ubVSXTMl+0AAlL7cVCXSjcI+jWByMcimYjeMX0=",
+        "lastModified": 1796531802,
+        "narHash": "sha256-+nReW9+RcOIYXKHUa+m5IqMbUGK+EZjpd1BUzhmW5b4=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "24f2190587513b9c2f73db112a17844ae912d965",
+        "rev": "5c6bfac978daf0f4a5654229381c03e61343229e",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
-        "ref": "release-26.05",
+        "ref": "release-26.11",
         "repo": "home-manager",
         "type": "github"
       }
@@ -162,18 +156,15 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1793526781,
-        "narHash": "sha256-2Cxxgpz1+cRgKZJFi12/9LG3aIBN66f2RvFs34Oj/A0=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "9bb52223f4f6a0cc606fd0852d8784f896c137d5",
-        "type": "github"
+        "lastModified": 1796465000,
+        "narHash": "sha256-hCvvJHIIXqLkWF3s8ea3wXsDV8QvGEtaSucBEtKTRHg=",
+        "rev": "c8885d2a398f53541d10ffc942829889bb43c941",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.1344.c8885d2a398f/nixexprs.tar.zst?lastModified=1796465000&rev=c8885d2a398f53541d10ffc942829889bb43c941"
       },
       "original": {
-        "owner": "NixOS",
-        "ref": "nixos-26.05",
-        "repo": "nixpkgs",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst"
       }
     },
     "nixpkgs-docs": {
@@ -228,10 +219,9 @@
       "locked": {
         "lastModified": 1785031560,
         "narHash": "sha256-OmshNvn2vupOFpYinLUu+1Dnpu4n7Q5N3ggGVNHpkUI=",
-        "owner": "nix-community",
-        "repo": "nixpkgs.lib",
         "rev": "0e79af5e3d4dcfcd676ab5ba3f95d2e3352e078c",
-        "type": "github"
+        "type": "git",
+        "url": "https://mirror.sjtu.edu.cn/git/nix-flakes/nix-community/nixpkgs.lib.git"
       },
       "original": {
         "owner": "nix-community",
@@ -304,17 +294,14 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1793542745,
-        "narHash": "sha256-ZSgjfBGb90dJpkzgHRT08Qsr0ghQDcD087t9+MkImtc=",
-        "owner": "fzakaria",
-        "repo": "omniflake",
-        "rev": "5bc6a24edb0219d72493578fcb83d26d3300cbb3",
-        "type": "github"
+        "lastModified": 1796734190,
+        "narHash": "sha256-bGxo2Ud7jof0mJNZMkXgYXzPSwkuRazXjrSrh2JzZVk=",
+        "type": "tarball",
+        "url": "https://mirror.sjtu.edu.cn/omniflake/releases/omniflake-5f55f07a9fb4-6c411db8.tar.gz"
       },
       "original": {
-        "owner": "fzakaria",
-        "repo": "omniflake",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://mirror.sjtu.edu.cn/omniflake/flake.tar.gz"
       }
     },
     "pr-ghidra-mcp": {
@@ -346,22 +333,6 @@
         "owner": "MakiseKurisu",
         "repo": "nixpkgs",
         "rev": "2db3f670641f422ebdd5ed5d1a071565742a1f2f",
-        "type": "github"
-      }
-    },
-    "pr-mmdebstrap": {
-      "locked": {
-        "lastModified": 1708840397,
-        "narHash": "sha256-LvtF4JkaiHLedazennREaCIQ8DzzHkgwqYiPIoj9//Q=",
-        "owner": "MakiseKurisu",
-        "repo": "nixpkgs",
-        "rev": "1523a9e5224588d40e1422bfb05a405f58bcaba0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "MakiseKurisu",
-        "ref": "mmdebstrap",
-        "repo": "nixpkgs",
         "type": "github"
       }
     },
@@ -408,7 +379,6 @@
         "omniflake": "omniflake",
         "pr-ghidra-mcp": "pr-ghidra-mcp",
         "pr-mdevctl": "pr-mdevctl",
-        "pr-mmdebstrap": "pr-mmdebstrap",
         "pr-pico-rpa": "pr-pico-rpa",
         "pr-vscode-jsonnet": "pr-vscode-jsonnet",
         "sddownload": "sddownload",
@@ -438,11 +408,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793345591,
-        "narHash": "sha256-RNa/+FFVuWEzOzXncMttUXMthFw81gpvFetMb5GZdac=",
+        "lastModified": 1796206991,
+        "narHash": "sha256-8d2dh8crVVGZcJbTQD2uj4gCm0xMa4kG34HxTaWQ77w=",
         "owner": "radxa",
         "repo": "sddownload",
-        "rev": "14969f0cc18d54b22546a83a2b2cae2ad57fe86e",
+        "rev": "838cadf837c937ec77a691334880cb9f8894f40e",
         "type": "github"
       },
       "original": {
@@ -454,10 +424,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "dirtyRev": "7a7b94c97cf6ab00dd9bb4064945cadbd87d5269-dirty",
-        "dirtyShortRev": "7a7b94c-dirty",
         "lastModified": 1789536235,
-        "narHash": "sha256-ejTZwVKw35yUheZJ5nGTMaDvKW9CJ44iSUyDyaFDBXU=",
+        "narHash": "sha256-yP4EA8Ueqrg1h9vXC8PXYz9QCW/IuV5ebc/qH4wifFM=",
+        "ref": "refs/heads/main",
+        "rev": "7a7b94c97cf6ab00dd9bb4064945cadbd87d5269",
+        "revCount": 28,
         "type": "git",
         "url": "file:secrets"
       },
@@ -470,10 +441,9 @@
       "locked": {
         "lastModified": 1681028828,
         "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
         "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
+        "type": "git",
+        "url": "https://mirror.sjtu.edu.cn/git/nix-flakes/nix-systems/default.git"
       },
       "original": {
         "owner": "nix-systems",
@@ -485,15 +455,13 @@
       "locked": {
         "lastModified": 1681028828,
         "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
         "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
+        "type": "git",
+        "url": "https://mirror.sjtu.edu.cn/git/nix-flakes/nix-systems/default.git"
       },
       "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
+        "type": "git",
+        "url": "https://mirror.sjtu.edu.cn/git/nix-flakes/nix-systems/default.git"
       }
     }
   },
