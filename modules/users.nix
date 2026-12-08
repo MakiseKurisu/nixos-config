@@ -28,7 +28,7 @@
               recursive = true;
             };
             "konnect/config.toml" = {
-              source  = (pkgs.formats.toml {}).generate "config.toml" {
+              source = (pkgs.formats.toml { }).generate "config.toml" {
                 kicad_cli = "/run/current-system/sw/bin/kicad-cli";
                 kicad_binary = "/run/current-system/sw/bin/kicad";
                 # KiCad 10's IPC socket on macOS (enable it in KiCad:;
@@ -50,8 +50,14 @@
                     model = "xiaomi-token-plan-cn/mimo-v2.6-pro";
                     reasoning = "high";
                     fallback_models = [
-                      { model = "xiaomi-token-plan-cn/mimo-v2.6-flash"; reasoning = "high"; }
-                      { model = "deepseek/deepseek-v4.1-flash"; reasoning = "high"; }
+                      {
+                        model = "xiaomi-token-plan-cn/mimo-v2.6-flash";
+                        reasoning = "high";
+                      }
+                      {
+                        model = "deepseek/deepseek-v4.1-flash";
+                        reasoning = "high";
+                      }
                       { model = "minimax-cn-coding-plan/MiniMax-M3"; }
                     ];
                   };
@@ -59,8 +65,14 @@
                     model = "xiaomi-token-plan-cn/mimo-v2.6-pro";
                     reasoning = "high";
                     fallback_models = [
-                      { model = "xiaomi-token-plan-cn/mimo-v2.6-flash"; reasoning = "high"; }
-                      { model = "deepseek/deepseek-v4.1-flash"; reasoning = "high"; }
+                      {
+                        model = "xiaomi-token-plan-cn/mimo-v2.6-flash";
+                        reasoning = "high";
+                      }
+                      {
+                        model = "deepseek/deepseek-v4.1-flash";
+                        reasoning = "high";
+                      }
                       { model = "minimax-cn-coding-plan/MiniMax-M3"; }
                     ];
                   };
@@ -68,8 +80,14 @@
                     model = "xiaomi-token-plan-cn/mimo-v2.6-pro";
                     reasoning = "high";
                     fallback_models = [
-                      { model = "xiaomi-token-plan-cn/mimo-v2.6-flash"; reasoning = "high"; }
-                      { model = "deepseek/deepseek-v4.1-flash"; reasoning = "high"; }
+                      {
+                        model = "xiaomi-token-plan-cn/mimo-v2.6-flash";
+                        reasoning = "high";
+                      }
+                      {
+                        model = "deepseek/deepseek-v4.1-flash";
+                        reasoning = "high";
+                      }
                       { model = "minimax-cn-coding-plan/MiniMax-M3"; }
                     ];
                   };
@@ -77,8 +95,14 @@
                     model = "xiaomi-token-plan-cn/mimo-v2.6-pro";
                     reasoning = "high";
                     fallback_models = [
-                      { model = "xiaomi-token-plan-cn/mimo-v2.6-flash"; reasoning = "high"; }
-                      { model = "deepseek/deepseek-v4.1-flash"; reasoning = "high"; }
+                      {
+                        model = "xiaomi-token-plan-cn/mimo-v2.6-flash";
+                        reasoning = "high";
+                      }
+                      {
+                        model = "deepseek/deepseek-v4.1-flash";
+                        reasoning = "high";
+                      }
                       { model = "minimax-cn-coding-plan/MiniMax-M3"; }
                     ];
                   };
@@ -86,8 +110,14 @@
                     model = "xiaomi-token-plan-cn/mimo-v2.6-pro";
                     reasoning = "high";
                     fallback_models = [
-                      { model = "xiaomi-token-plan-cn/mimo-v2.6-flash"; reasoning = "high"; }
-                      { model = "deepseek/deepseek-v4.1-flash"; reasoning = "high"; }
+                      {
+                        model = "xiaomi-token-plan-cn/mimo-v2.6-flash";
+                        reasoning = "high";
+                      }
+                      {
+                        model = "deepseek/deepseek-v4.1-flash";
+                        reasoning = "high";
+                      }
                       { model = "minimax-cn-coding-plan/MiniMax-M3"; }
                     ];
                   };
@@ -424,53 +454,65 @@
                   command = "-workbench.action.togglePanel";
                 }
               ];
-              userSettings = {
-                "debug.javascript.unmapMissingSources" = true;
-                "diffEditor.ignoreTrimWhitespace" = false;
-                "diffEditor.maxComputationTime" = 30000;
-                "editor.fontFamily" =
-                  "'Droid Sans Mono', 'monospace', monospace, 'NotoSans Nerd Font', 'Font Awesome 6 Free', 'RobotoMono Nerd Font'";
-                "editor.formatOnPaste" = true;
-                "editor.rulers" = [
-                  80
-                ];
-                "editor.selectionClipboard" = false;
-                "editor.stickyScroll.enabled" = true;
-                "explorer.confirmDragAndDrop" = false;
-                "files.autoGuessEncoding" = true;
-                "files.autoSave" = "afterDelay";
-                "git.autofetch" = true;
-                "git.branchProtectionPrompt" = "alwaysCommit";
-                "git.confirmSync" = false;
-                "git.enableSmartCommit" = true;
-                "git.replaceTagsWhenPull" = true;
-                "github.copilot.chat.customOAIModels" = {
-                  "Claude-Sonnet-4.5" = {
-                    url = "https://api.poe.com/v1/";
-                    name = "Claude-Sonnet-4.5";
-                    requiresAPIKey = true;
-                    toolCalling = true;
-                    vision = true;
-                    thinking = false;
-                    maxInputTokens = 128000;
-                    maxOutputTokens = 16000;
+              userSettings =
+                let
+                  vscodeFontFamily = lib.concatStringsSep ", " [
+                    "'Source Code Pro'"
+                    "'Noto Sans Mono CJK SC'"
+                    "'NotoSans Nerd Font'"
+                    "'Font Awesome 7 Free'"
+                    "'RobotoMono Nerd Font'"
+                    "monospace"
+                  ];
+                in
+                {
+                  "debug.console.fontFamily" = "'Source Code Pro', monospace";
+                  "debug.javascript.unmapMissingSources" = true;
+                  "diffEditor.ignoreTrimWhitespace" = false;
+                  "diffEditor.maxComputationTime" = 30000;
+                  "editor.fontFamily" = vscodeFontFamily;
+                  "editor.formatOnPaste" = true;
+                  "editor.rulers" = [
+                    80
+                  ];
+                  "editor.selectionClipboard" = false;
+                  "editor.stickyScroll.enabled" = true;
+                  "explorer.confirmDragAndDrop" = false;
+                  "files.autoGuessEncoding" = true;
+                  "files.autoSave" = "afterDelay";
+                  "git.autofetch" = true;
+                  "git.branchProtectionPrompt" = "alwaysCommit";
+                  "git.confirmSync" = false;
+                  "git.enableSmartCommit" = true;
+                  "git.replaceTagsWhenPull" = true;
+                  "github.copilot.chat.customOAIModels" = {
+                    "Claude-Sonnet-4.5" = {
+                      url = "https://api.poe.com/v1/";
+                      name = "Claude-Sonnet-4.5";
+                      requiresAPIKey = true;
+                      toolCalling = true;
+                      vision = true;
+                      thinking = false;
+                      maxInputTokens = 128000;
+                      maxOutputTokens = 16000;
+                    };
                   };
+                  "makefile.configureOnOpen" = true;
+                  "nix.enableLanguageServer" = true;
+                  "nix.formatterPath" = [
+                    (lib.getExe pkgs.nixfmt)
+                    "-"
+                  ];
+                  "nix.serverPath" = lib.getExe pkgs.nixd;
+                  "terminal.integrated.enableMultiLinePasteWarning" = "never";
+                  "terminal.integrated.fontFamily" = vscodeFontFamily;
+                  "terminal.integrated.scrollback" = 5000;
+                  "update.showReleaseNotes" = false;
+                  "window.titleBarStyle" = "custom";
+                  "workbench.colorTheme" = "Dark Modern";
+                  "workbench.secondarySideBar.defaultVisibility" = "hidden";
+                  "workbench.welcomePage.walkthroughs.openOnInstall" = false;
                 };
-                "makefile.configureOnOpen" = true;
-                "nix.enableLanguageServer" = true;
-                "nix.formatterPath" = [
-                  (lib.getExe pkgs.nixfmt)
-                  "-"
-                ];
-                "nix.serverPath" = lib.getExe pkgs.nixd;
-                "terminal.integrated.enableMultiLinePasteWarning" = "never";
-                "terminal.integrated.scrollback" = 5000;
-                "update.showReleaseNotes" = false;
-                "window.titleBarStyle" = "custom";
-                "workbench.colorTheme" = "Dark Modern";
-                "workbench.secondarySideBar.defaultVisibility" = "hidden";
-                "workbench.welcomePage.walkthroughs.openOnInstall" = false;
-              };
             };
           };
         };
