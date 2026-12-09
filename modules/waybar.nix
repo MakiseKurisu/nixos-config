@@ -200,8 +200,7 @@
           };
           style = ''
             * {
-                /* `otf-font-awesome` is required to be installed for icons */
-                font-family: "NotoSans Nerd Font", "Font Awesome 6 Free", "RobotoMono Nerd Font";
+                font-family: "NotoSans Nerd Font", "Font Awesome 7 Free", "RobotoMono Nerd Font";
                 font-size: 13px;
             }
 
