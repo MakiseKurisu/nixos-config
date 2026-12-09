@@ -402,6 +402,7 @@
       keyboards.default = {
         ids = [ "*" ];
         settings = {
+          global.disable_modifier_guard = 1;
           main = {
             "leftmeta+leftshift+f23" = "layer(fn)";
           };
