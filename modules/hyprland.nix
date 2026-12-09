@@ -1165,49 +1165,49 @@
             {
               _args = [
                 "SUPER + prior"
-                (mkLuaInline "hl.dsp.focus({ workspace = \"e-1\" })")
+                (mkLuaInline "hl.dsp.focus({ workspace = \"e+1\" })")
               ];
             }
             {
               _args = [
                 "SUPER + next"
-                (mkLuaInline "hl.dsp.focus({ workspace = \"e+1\" })")
-              ];
-            }
-            {
-              _args = [
-                "SUPER + SHIFT + prior"
-                (mkLuaInline "hl.dsp.window.move({ workspace = \"e-1\" })")
-              ];
-            }
-            {
-              _args = [
-                "SUPER + SHIFT + next"
-                (mkLuaInline "hl.dsp.window.move({ workspace = \"e+1\" })")
-              ];
-            }
-            {
-              _args = [
-                "SUPER + mouse_down"
                 (mkLuaInline "hl.dsp.focus({ workspace = \"e-1\" })")
               ];
             }
             {
               _args = [
-                "SUPER + mouse_up"
-                (mkLuaInline "hl.dsp.focus({ workspace = \"e+1\" })")
+                "SUPER + SHIFT + prior"
+                (mkLuaInline "hl.dsp.window.move({ workspace = \"e+1\" })")
               ];
             }
             {
               _args = [
-                "SUPER + SHIFT + mouse_down"
+                "SUPER + SHIFT + next"
                 (mkLuaInline "hl.dsp.window.move({ workspace = \"e-1\" })")
               ];
             }
             {
               _args = [
-                "SUPER + SHIFT + mouse_up"
+                "SUPER + mouse_down"
+                (mkLuaInline "hl.dsp.focus({ workspace = \"e+1\" })")
+              ];
+            }
+            {
+              _args = [
+                "SUPER + mouse_up"
+                (mkLuaInline "hl.dsp.focus({ workspace = \"e-1\" })")
+              ];
+            }
+            {
+              _args = [
+                "SUPER + SHIFT + mouse_down"
                 (mkLuaInline "hl.dsp.window.move({ workspace = \"e+1\" })")
+              ];
+            }
+            {
+              _args = [
+                "SUPER + SHIFT + mouse_up"
+                (mkLuaInline "hl.dsp.window.move({ workspace = \"e-1\" })")
               ];
             }
             {
