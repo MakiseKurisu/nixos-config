@@ -49,7 +49,7 @@
             listen_addr = "192.168.9.1";
             listen_port = dns_port;
             bootstrap_dns = "1.1.1.1,1.0.0.1,2606:4700:4700::1111,2606:4700:4700::1001,8.8.8.8,8.8.4.4,9.9.9.9";
-            resolver_url = "https://cloudflare-dns.com/dns-query";
+            resolver_url = "https://dns.quad9.net/dns-query";
             proxy_server = "socks5h://${proxy_ip}:${toString proxy_port}";
           }
         ];
