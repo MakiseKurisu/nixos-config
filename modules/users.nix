@@ -25,6 +25,7 @@
           configFile = {
             "discord/settings.json" = {
               text = builtins.toJSON {
+                SKIP_HOST_UPDATE = true;
                 SKIP_MODULE_UPDATE = true;
                 SKIP_UPDATE_CHECK = true;
               };
