@@ -42,111 +42,6 @@
               source = ../configs/LarkShell;
               recursive = true;
             };
-            "opencode/oh-my-openagent.json" = {
-              force = true;
-              text = builtins.toJSON {
-                "$schema" =
-                  "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json";
-                agents = {
-                  explore = {
-                    model = "xiaomi-token-plan-cn/mimo-v2.6-pro";
-                    reasoning = "high";
-                    fallback_models = [
-                      {
-                        model = "xiaomi-token-plan-cn/mimo-v2.6-flash";
-                        reasoning = "high";
-                      }
-                      {
-                        model = "deepseek/deepseek-v4.1-flash";
-                        reasoning = "high";
-                      }
-                      { model = "minimax-cn-coding-plan/MiniMax-M3"; }
-                    ];
-                  };
-                  librarian = {
-                    model = "xiaomi-token-plan-cn/mimo-v2.6-pro";
-                    reasoning = "high";
-                    fallback_models = [
-                      {
-                        model = "xiaomi-token-plan-cn/mimo-v2.6-flash";
-                        reasoning = "high";
-                      }
-                      {
-                        model = "deepseek/deepseek-v4.1-flash";
-                        reasoning = "high";
-                      }
-                      { model = "minimax-cn-coding-plan/MiniMax-M3"; }
-                    ];
-                  };
-                  plan-consultant = {
-                    model = "xiaomi-token-plan-cn/mimo-v2.6-pro";
-                    reasoning = "high";
-                    fallback_models = [
-                      {
-                        model = "xiaomi-token-plan-cn/mimo-v2.6-flash";
-                        reasoning = "high";
-                      }
-                      {
-                        model = "deepseek/deepseek-v4.1-flash";
-                        reasoning = "high";
-                      }
-                      { model = "minimax-cn-coding-plan/MiniMax-M3"; }
-                    ];
-                  };
-                  plan-reviewer = {
-                    model = "xiaomi-token-plan-cn/mimo-v2.6-pro";
-                    reasoning = "high";
-                    fallback_models = [
-                      {
-                        model = "xiaomi-token-plan-cn/mimo-v2.6-flash";
-                        reasoning = "high";
-                      }
-                      {
-                        model = "deepseek/deepseek-v4.1-flash";
-                        reasoning = "high";
-                      }
-                      { model = "minimax-cn-coding-plan/MiniMax-M3"; }
-                    ];
-                  };
-                  sisyphus-junior = {
-                    model = "xiaomi-token-plan-cn/mimo-v2.6-pro";
-                    reasoning = "high";
-                    fallback_models = [
-                      {
-                        model = "xiaomi-token-plan-cn/mimo-v2.6-flash";
-                        reasoning = "high";
-                      }
-                      {
-                        model = "deepseek/deepseek-v4.1-flash";
-                        reasoning = "high";
-                      }
-                      { model = "minimax-cn-coding-plan/MiniMax-M3"; }
-                    ];
-                  };
-                };
-
-                # Limit expensive providers; let cheap ones run freely
-                background_task = {
-                  providerConcurrency = {
-                    anthropic = 3;
-                    deepseek = 3;
-                    kimi-for-coding = 3;
-                    minimax-cn-coding-plan = 20;
-                    moonshotai-cn = 3;
-                    nvidia = 3;
-                    openai = 3;
-                    opencode = 20;
-                    xai = 20;
-                    xiaomi-token-plan-cn = 20;
-                  };
-                };
-
-                experimental = {
-                  aggressive_truncation = true;
-                  task_system = true;
-                };
-              };
-            };
           };
           userDirs = {
             enable = true;
@@ -300,7 +195,7 @@
             settings = {
               update = "disable";
               lsp = true;
-              model = "xiaomi-token-plan-cn/mimo-v2.6-pro";
+              model = "openai/gpt-6.2-sol";
               mcp.servers = {
                 ghidra = {
                   type = "local";
