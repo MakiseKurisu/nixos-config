@@ -361,7 +361,7 @@
                 };
                 openai = {
                   settings = {
-                    baseURL = "http://sub2api.vamrs.org:8080/v1";
+                    baseURL = "http://aigateway.vamrs.org:8082/v1";
                     headerTimeout = 60000;
                     chunkTimeout = 60000;
                     transport = "http";
@@ -369,7 +369,7 @@
                 };
                 xai = {
                   settings = {
-                    baseURL = "http://sub2api.vamrs.org:8080/v1";
+                    baseURL = "http://aigateway.vamrs.org:8082/v1";
                     headerTimeout = 60000;
                     chunkTimeout = 60000;
                     transport = "http";
