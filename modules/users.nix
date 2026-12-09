@@ -23,9 +23,11 @@
         xdg = {
           enable = true;
           configFile = {
-            "discord" = {
-              source = ../configs/discord;
-              recursive = true;
+            "discord/settings.json" = {
+              text = builtins.toJSON {
+                SKIP_MODULE_UPDATE = true;
+                SKIP_UPDATE_CHECK = true;
+              };
             };
             "konnect/config.toml" = {
               source = (pkgs.formats.toml { }).generate "config.toml" {
