@@ -39,7 +39,6 @@
                 "tray"
               ];
               "hyprland/workspaces" = {
-                disable-scroll = true;
                 all-outputs = true;
                 format = "{icon}\n{name}";
                 format-icons = {
@@ -58,8 +57,8 @@
                   focused = "";
                   default = "";
                 };
-                on-scroll-up = "hyprctl dispatch workspace e-1";
-                on-scroll-down = "hyprctl dispatch workspace e+1";
+                on-scroll-up = "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'";
+                on-scroll-down = "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'";
                 on-click = "activate";
               };
               "hyprland/window" = {
@@ -191,7 +190,10 @@
                 on-click = "blueman-manager";
               };
               "custom/power-off" = {
-                format = "";
+                format = "";
+                image-name = "system-shutdown-symbolic";
+                icon-size = 16;
+                rotate = 90;
                 on-click = "systemctl poweroff";
               };
             };
