@@ -54,7 +54,6 @@
           enable = true;
           settings = {
             general = {
-              grace = 10;
               hide_cursor = true;
             };
 
@@ -90,7 +89,7 @@
                 text = "cmd[update:1000] echo $(date +%T)";
                 color = "rgba(0, 0, 0, 0.6)";
                 font_size = 120;
-                font_family = "JetBrains Mono Nerd Font Mono ExtraBold";
+                font_family = "JetBrainsMono NFM ExtraBold,";
                 position = "0, -300";
                 halign = "center";
                 valign = "top";
