@@ -19,4 +19,8 @@
     ../users-base.nix
     inputs.omniflake.flakes.nixos-facter-modules.nixosModules.facter
   ];
+
+  security.pam = {
+    sshAgentAuth.enable = true;
+  };
 }
