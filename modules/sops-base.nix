@@ -161,10 +161,11 @@
               ];
             }
             {
-              name = "CLASH_TEST";
+              name = "CLASH_LOW_LATENCY";
               type = "url-test";
               url = "https://www.gstatic.com/generate_204";
               interval = 300;
+              filter = "^(香港|套餐到期：|剩余流量：|流量重置：|当前网址：)";
               use = [
                 "clash"
               ];
@@ -178,12 +179,12 @@
               ];
             }
             {
-              name = "BACKUP_TEST";
+              name = "CLASH_TEST";
               type = "url-test";
               url = "https://www.gstatic.com/generate_204";
               interval = 300;
               use = [
-                "backup"
+                "clash"
               ];
             }
             {
@@ -194,14 +195,22 @@
               ];
             }
             {
+              name = "BACKUP_TEST";
+              type = "url-test";
+              url = "https://www.gstatic.com/generate_204";
+              interval = 300;
+              use = [
+                "backup"
+              ];
+            }
+            {
               name = "LOAD_BALANCE";
               type = "load-balance";
               url = "https://www.gstatic.com/generate_204";
               interval = 300;
               strategy = "consistent-hashing";
-              use = [
-                "clash"
-                "backup"
+              proxies = [
+                "CLASH_LOW_LATENCY"
               ];
             }
           ];
