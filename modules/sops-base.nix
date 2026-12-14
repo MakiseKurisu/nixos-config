@@ -133,7 +133,7 @@
               type = "http";
               url = config.sops.placeholder.clash_provider;
               path = "/var/lib/private/mihomo/clash.yaml";
-              interval = 300;
+              interval = 3600;
             };
             backup = {
               type = "file";
