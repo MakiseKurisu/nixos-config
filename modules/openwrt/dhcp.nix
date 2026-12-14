@@ -25,6 +25,7 @@
           leasefile = "/tmp/odhcpd.leases";
           hostsdir = "/tmp/hosts";
           leasetrigger = "/usr/sbin/odhcpd-update";
+          piodir = "/tmp/odhcpd-piodir";
         };
         dnsmasq = [
           {
