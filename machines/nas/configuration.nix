@@ -215,10 +215,6 @@
       };
     };
 
-    collabora-online = {
-      enable = false;
-    };
-
     garage = {
       enable = true;
       package = pkgs.garage_2;
@@ -263,7 +259,7 @@
         "ping"
         "radio_browser"
         "shell_command"
-        "vlc"
+        "vlc_telnet"
         "wake_on_lan"
         "whisper"
         "workday"
@@ -279,20 +275,12 @@
         frontend = {
           themes = "!include_dir_merge_named themes";
         };
-        http = {
-          use_x_forwarded_for = true;
-          trusted_proxies = [ "127.0.0.1" ];
-        };
         homeassistant = {
           debug = false;
           unit_system = "metric";
           name = "Home";
           external_url = "https://ha.protoducer.com";
           internal_url = "https://ha.protoducer.com";
-        };
-        keyboard_remote = {
-          device_name = "Chromecast Remote";
-          type = "key_down";
         };
         logger = {
           default = "warning";
@@ -305,7 +293,6 @@
         ntfy
         bodymiscale
         smartir
-        midea_ac_lan
         xiaomi_gateway3
         pkgs.home-assistant-custom-components.xiaomi_miot
       ];
@@ -331,6 +318,8 @@
       enable = true;
       domain = "docs.protoducer.com";
       s3Url = "https://s3api.protoducer.com/lasuite-docs/";
+      collaborationServer.enable = false;
+      yhub.settings.SOFT_MIGRATION = false;
       postgresql.createLocally = true;
       redis.createLocally = true;
     };
@@ -375,8 +364,6 @@
 
     nextcloud = {
       config = {
-        adminuser = "Excalibur";
-        adminpassFile = "${pkgs.writeText "adminpass" "adminpass"}";
         dbtype = "sqlite";
       };
       enable = false;
@@ -414,24 +401,6 @@
             locations."/" = {
               proxyPass = "http://127.0.0.1:8090/";
               proxyWebsockets = true;
-            };
-          };
-          "co.protoducer.com" = https {
-            locations = {
-              "^~ /browser".proxyPass = "http://127.0.0.1:${toString config.services.collabora-online.port}";
-              "^~ /hosting/discovery".proxyPass =
-                "http://127.0.0.1:${toString config.services.collabora-online.port}";
-              "^~ /hosting/capabilities".proxyPass =
-                "http://127.0.0.1:${toString config.services.collabora-online.port}";
-              "~ ^/cool/(.*)/ws$" = {
-                proxyPass = "http://127.0.0.1:${toString config.services.collabora-online.port}";
-                proxyWebsockets = true;
-              };
-              "~ ^/cool".proxyPass = "http://127.0.0.1:${toString config.services.collabora-online.port}";
-              "^~ /cool/adminws" = {
-                proxyPass = "http://127.0.0.1:${toString config.services.collabora-online.port}";
-                proxyWebsockets = true;
-              };
             };
           };
           "dns.protoducer.com" = https {
@@ -482,10 +451,6 @@
           };
           "meet.protoducer.com" = https { };
           "${config.services.nextcloud.hostName}" = https { };
-          "oc.protoducer.com" = https {
-            locations."/".proxyPass =
-              "https://${config.services.opencloud.address}:${toString config.services.opencloud.port}/";
-          };
           "pico.protoducer.com" = https {
             locations."/" = {
               proxyWebsockets = true;
@@ -504,20 +469,6 @@
           "speed.protoducer.com" = https { };
           "uptime.protoducer.com" = https { locations."/".proxyPass = "http://127.0.0.1:3001/"; };
         };
-    };
-
-    opencloud = {
-      enable = true;
-      url = "https://oc.protoducer.com";
-      environment = {
-        STORAGE_USERS_POSIX_WATCH_FS = "true";
-        IDM_ADMIN_PASSWORD = "admin";
-        COLLABORATION_APP_NAME = "CollaboraOnline";
-        COLLABORATION_APP_PRODUCT = "Collabora";
-        COLLABORATION_APP_ADDR = "https://co.protoducer.com";
-        COLLABORATION_APP_INSECURE = "true";
-        COLLABORATION_WOPI_SRC = "https://wopi.protoducer.com";
-      };
     };
 
     pipewire = {
