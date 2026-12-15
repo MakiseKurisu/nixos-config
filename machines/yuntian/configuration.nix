@@ -47,7 +47,6 @@
     };
     systemPackages = with pkgs; [
       inputs.sddownload.packages.${pkgs.stdenv.hostPlatform.system}.sddownload
-      inputs.omniflake.flakes.kvision.packages.${pkgs.stdenv.hostPlatform.system}.kvision
     ];
   };
 
