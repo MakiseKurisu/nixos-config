@@ -23,14 +23,6 @@
         xdg = {
           enable = true;
           configFile = {
-            "discord/settings.json" = {
-              force = true;
-              text = builtins.toJSON {
-                SKIP_HOST_UPDATE = true;
-                SKIP_MODULE_UPDATE = true;
-                SKIP_UPDATE_CHECK = true;
-              };
-            };
             "konnect/config.toml" = {
               source = (pkgs.formats.toml { }).generate "config.toml" {
                 kicad_cli = "/run/current-system/sw/bin/kicad-cli";
@@ -416,18 +408,6 @@
           };
         };
         services = {
-          dunst = {
-            enable = true;
-            settings = {
-              global = {
-                follow = "mouse";
-                origin = "top-center";
-                offset = "(0, 50)";
-                dmenu = "${lib.getExe inputs'.pkgs.tofi} --prompt-text dunst";
-                browser = "${lib.getExe' inputs'.pkgs.xdg-utils "xdg-open"}";
-              };
-            };
-          };
           vscode-server.enable = true;
         };
         accounts.email.accounts = {

@@ -75,13 +75,9 @@
         removeWarningPopup = true;
       }))
       brightnessctl
-      bun
       cachix
-      chromium
-      cliphist
       crosspipe
       darktable
-      dbeaver-bin
       deploy-rs
       devcontainer
       (nur.repos.jeffguorg.dingtalk.overrideAttrs (previous: {
@@ -89,34 +85,18 @@
           echo "9.9.99-Release.9999999" > $out/version
         '';
       }))
-      discord
-      e2fsprogs
-      element-desktop
-      ente-auth
       feishu
       filezilla
-      flashrom
       freecad
       gimp-with-plugins
       git-repo
-      (pkgs.pr-ghidra-mcp.ghidra.withExtensions (
-        p: with p; [
-          findcrypt
-          ghidra-firmware-utils
-          ghidra-mcp
-          gnudisassembler
-          machinelearning
-        ]
-      ))
       grim
       gsettings-desktop-schemas
       (lib.mkIf (pkgs.stdenv.hostPlatform.system == "x86_64-linux") heroic)
       hyprcursor
-      jq
       jsonnet
       jsonnet-language-server
       kicad
-      libreoffice-qt
       kdePackages.ark
       kdePackages.baloo-widgets
       kdePackages.breeze
@@ -134,14 +114,12 @@
       kdePackages.konsole
       kdePackages.qtwayland
       lmms
-      mako
       mattermost-desktop
       mob
       musescore
       muse-sounds-manager
       inputs.omniflake.flakes.nixpkgs-multiverse.packages.${pkgs.stdenv.hostPlatform.system}.mvs
       naps2
-      networkmanagerapplet
       nixd
       nixfmt
       nomacs
@@ -170,7 +148,6 @@
       protonplus
       pwvucontrol
       # qq
-      remmina
       sc-controller
       selectdefaultapplication
       shotcut
@@ -185,12 +162,9 @@
       # wechat
       wemeet
       wev
-      wlgreet
       wlr-randr
       wireguard-tools
-      wofi
       wsmancli
-      xdg-utils
       xxd
     ];
   };
@@ -275,14 +249,28 @@
     bash.blesh.enable = true;
     dconf.enable = true;
     devenv.enable = true;
+    ente-auth.enable = true;
     entropy.enable = true;
     firefox.enable = true;
+    flashrom.enable = true;
     gamemode = {
       enable = true;
     };
     gamescope = {
       enable = true;
       capSysNice = true;
+    };
+    ghidra = {
+      enable = true;
+      package = pkgs.pr-ghidra-mcp.ghidra.withExtensions (
+        p: with p; [
+          findcrypt
+          ghidra-firmware-utils
+          ghidra-mcp
+          gnudisassembler
+          machinelearning
+        ]
+      );
     };
     gnupg.agent = {
       pinentryPackage = pkgs.pinentry-qt;
@@ -292,6 +280,7 @@
       enable = true;
       capSysNice = true;
     };
+    nm-applet.enable = true;
     seahorse.enable = true;
     solaar = {
       enable = true;
@@ -396,7 +385,6 @@
     };
     gvfs.enable = true;
     gnome.gnome-keyring.enable = true;
-    hypridle.enable = true;
     keyd = {
       enable = true;
       keyboards.default = {
@@ -476,8 +464,27 @@
         services = {
           arrpc.enable = true;
           easyeffects.enable = true;
+          remmina.enable = true;
         };
         programs = {
+          bun.enable = true;
+          chromium.enable = true;
+          dbeaver.enable = true;
+          discord = {
+            enable = true;
+            settings = {
+              SKIP_HOST_UPDATE = true;
+              SKIP_MODULE_UPDATE = true;
+              SKIP_UPDATE_CHECK = true;
+            };
+          };
+          distrobox.enable = true;
+          element-desktop.enable = true;
+          gh = {
+            enable = true;
+          };
+          jq.enable = true;
+          libreoffice.enable = true;
           lutris = {
             enable = (pkgs.stdenv.hostPlatform.system == "x86_64-linux");
             protonPackages = with pkgs; [
@@ -494,6 +501,7 @@
               umu-launcher
             ];
           };
+          wofi.enable = true;
         };
         home.pointerCursor = {
           enable = true;
@@ -557,6 +565,13 @@
           };
         };
         xdg = {
+          # The NixOS nm-applet unit starts the applet for the graphical session.
+          configFile."autostart/nm-applet.desktop".text = ''
+            [Desktop Entry]
+            Type=Application
+            Name=NetworkManager Applet
+            Hidden=true
+          '';
           portal = {
             enable = true;
             xdgOpenUsePortal = true;

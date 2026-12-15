@@ -9,7 +9,7 @@
 {
   security.pam.services.hyprlock = { };
   home-manager.users.excalibur =
-    { pkgs, ... }:
+    { pkgs, ... }@inputs':
     let
       inherit (lib.generators) mkLuaInline;
       toLua = lib.generators.toLua { };
@@ -117,6 +117,23 @@
         };
       };
       services = {
+        cliphist = {
+          enable = true;
+          allowImages = true;
+          systemdTargets = [ "hyprland-session.target" ];
+        };
+        dunst = {
+          enable = true;
+          settings = {
+            global = {
+              follow = "mouse";
+              origin = "top-center";
+              offset = "(0, 50)";
+              dmenu = "${lib.getExe inputs'.pkgs.tofi} --prompt-text dunst";
+              browser = "${lib.getExe' inputs'.pkgs.xdg-utils "xdg-open"}";
+            };
+          };
+        };
         hyprpaper = {
           enable = true;
           settings = {
@@ -1388,8 +1405,6 @@
         extraConfig = ''
           -- Autostart.
           hl.on("hyprland.start", function()
-            hl.exec_cmd("wl-paste --type text --watch cliphist store")
-            hl.exec_cmd("wl-paste --type image --watch cliphist store")
             hl.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ && wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")
             hl.exec_cmd("firefox", { workspace = "2 silent" })
           end)

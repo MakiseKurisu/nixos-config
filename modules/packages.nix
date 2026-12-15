@@ -34,13 +34,10 @@
         in
         with pkgs;
         [
-          android-tools
           binutils
-          brightnessctl
           cmake
           debian-devscripts
           duplicacy
-          distrobox
           dmidecode
           dotnet-combined
           dpkg
@@ -49,7 +46,6 @@
           fakeroot
           file
           gcc
-          gh
           glib
           gnumake
           gptfdisk
@@ -62,7 +58,6 @@
           linux.dev
           lm_sensors
           minicom
-          neovim
           nfs-utils
           nixos-generators
           nixos-option
@@ -80,7 +75,6 @@
           rkdeveloptool
           rPackages.glmnet
           shellcheck
-          speechd
           ssh-copy-id
           unzipNLS
         ];

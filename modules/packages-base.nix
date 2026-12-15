@@ -11,7 +11,6 @@
       git-crypt
       multipath-tools
       parted
-      rsync
       wget
       usbutils
       pciutils
@@ -20,6 +19,7 @@
       ldns
       btrfs-progs
       bcachefs-tools
+      e2fsprogs
     ];
   };
 
@@ -28,7 +28,7 @@
       enable = true;
       config = {
         am.threeWay = true;
-        apply.ignoreWhitespace  = "change";
+        apply.ignoreWhitespace = "change";
         credential = {
           "https://github.com/MakiseKurisu".username = "MakiseKurisu";
         };
