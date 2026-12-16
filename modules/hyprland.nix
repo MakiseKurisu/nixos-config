@@ -1181,25 +1181,25 @@
             {
               _args = [
                 "SUPER + prior"
-                (mkLuaInline "hl.dsp.focus({ workspace = \"e+1\" })")
-              ];
-            }
-            {
-              _args = [
-                "SUPER + next"
                 (mkLuaInline "hl.dsp.focus({ workspace = \"e-1\" })")
               ];
             }
             {
               _args = [
+                "SUPER + next"
+                (mkLuaInline "hl.dsp.focus({ workspace = \"e+1\" })")
+              ];
+            }
+            {
+              _args = [
                 "SUPER + SHIFT + prior"
-                (mkLuaInline "hl.dsp.window.move({ workspace = \"e+1\" })")
+                (mkLuaInline "hl.dsp.window.move({ workspace = \"e-1\" })")
               ];
             }
             {
               _args = [
                 "SUPER + SHIFT + next"
-                (mkLuaInline "hl.dsp.window.move({ workspace = \"e-1\" })")
+                (mkLuaInline "hl.dsp.window.move({ workspace = \"e+1\" })")
               ];
             }
             {
