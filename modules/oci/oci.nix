@@ -30,6 +30,7 @@
     cloud-init = {
       enable = true;
       settings = {
+        preserve_hostname = true;
         updates = {
           network = {
             when = [
