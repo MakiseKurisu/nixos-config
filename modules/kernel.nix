@@ -34,7 +34,7 @@
       efi = {
         canTouchEfiVariables = lib.mkDefault true;
       };
-      systemd-boot.enable = true;
+      systemd-boot.enable = lib.mkDefault true;
     };
   };
 }
