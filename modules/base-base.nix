@@ -8,6 +8,8 @@
 }:
 
 {
+  boot.kernel.sysctl."kernel.panic" = 30;
+
   documentation.man.cache.enable = true;
 
   environment.enableAllTerminfo = true;
