@@ -73,7 +73,8 @@
           nixpkgs-review
           nix-eval-jobs
           nix-fast-build
-          colmena;
+          colmena
+          ;
       })
       inputs.omniflake.flakes.nur.overlays.default
       (final: prev: {
@@ -127,7 +128,7 @@
 
   systemd = {
     oomd.enableUserSlices = true;
-    settings.Manager.RuntimeWatchdogSec = lib.mkDefault "10m";
+    settings.Manager.RuntimeWatchdogSec = lib.mkDefault "255";
   };
 
   zramSwap = {
