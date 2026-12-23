@@ -219,6 +219,12 @@
           {
             dns = true;
             ip = "192.168.9.12";
+            mac = "8C:DE:F9:BC:3B:E9";
+            name = "cr6606";
+          }
+          {
+            dns = true;
+            ip = "192.168.9.15";
             mac = "08:D0:9F:6B:36:1F";
             name = "cisco";
           }

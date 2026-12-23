@@ -88,6 +88,22 @@
           uci.settings.wireless.wifi-device.radio0.path = "platform/soc@0/c000000.wifi+1";
           uci.settings.wireless.wifi-device.radio1.path = "platform/soc@0/c000000.wifi";
         };
+      cr6606 =
+        import ./wireless-ap {
+          inherit lib inputs;
+          release = "25.12.7";
+          target = "ramips/mt7621";
+          arch = "mipsel_24kc";
+          hostname = "CR6606";
+          ip = "192.168.9.12";
+          kver = "6.12.122-1-056a353a2942e6b1168b526f60e3c1e1";
+        }
+        // {
+          uci.settings.wireless.wifi-device.radio0.path =
+            "1e140000.pcie/pci0000:00/0000:00:01.0/0000:02:00.0";
+          uci.settings.wireless.wifi-device.radio1.path =
+            "1e140000.pcie/pci0000:00/0000:00:01.0/0000:02:00.0+1";
+        };
     };
   };
 }
