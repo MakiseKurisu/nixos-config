@@ -277,14 +277,46 @@
         };
         homeassistant = {
           debug = false;
-          unit_system = "metric";
-          name = "Home";
-          external_url = "https://ha.protoducer.com";
-          internal_url = "https://ha.protoducer.com";
+          # Keep core settings in the UI: even a YAML name, URL, unit system
+          # or inherited time zone locks editing of the Home zone.
+          time_zone = null;
         };
         logger = {
           default = "warning";
         };
+        template = [
+          {
+            sensor = [
+              {
+                name = "Open-Meteo Temperature";
+                unique_id = "open_meteo_temperature";
+                default_entity_id = "sensor.open_meteo_temperature";
+                device_class = "temperature";
+                state_class = "measurement";
+                unit_of_measurement = "°C";
+                # Weather entity IDs depend on the zone name and can be renamed in the UI.
+                state = ''
+                  {% set sources = states.weather
+                    | selectattr('entity_id', 'in', integration_entities('open_meteo')) | list %}
+                  {% if sources | count > 1 %}
+                    {% set sources = sources
+                      | selectattr('name', 'eq', state_attr('zone.home', 'friendly_name')) | list %}
+                  {% endif %}
+                  {% set data = sources[0].attributes if sources | count == 1 else {} %}
+                  {% set temp = data.get('temperature') | float(none) %}
+                  {% set unit = data.get('temperature_unit') %}
+                  {% if not is_number(temp) %}
+                    {{ none }}
+                  {% elif unit == '°F' %}
+                    {{ ((temp - 32) * 5 / 9) | round(1) }}
+                  {% else %}
+                    {{ temp if unit == '°C' else none }}
+                  {% endif %}
+                '';
+              }
+            ];
+          }
+        ];
       };
       configWritable = true;
       customComponents = with pkgs.home-assistant-custom-components; [
