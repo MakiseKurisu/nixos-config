@@ -348,6 +348,18 @@
             mac = "5C:02:14:28:39:1B";
             name = "xiaomi.wifispeaker.l16a";
           }
+          {
+            dns = true;
+            ip = "192.168.8.28";
+            mac = "7C:C2:94:B0:80:82";
+            name = "loock.lock.t2pv1";
+          }
+          {
+            dns = true;
+            ip = "192.168.8.29";
+            mac = "8C:87:D0:48:16:9F";
+            name = "AUX_SMT";
+          }
         ];
       };
     };
