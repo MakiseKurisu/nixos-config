@@ -103,6 +103,7 @@
             "1e140000.pcie/pci0000:00/0000:00:01.0/0000:02:00.0";
           uci.settings.wireless.wifi-device.radio1.path =
             "1e140000.pcie/pci0000:00/0000:00:01.0/0000:02:00.0+1";
+          uci.settings.wireless.wifi-device.radio1.htmode = "HE80";
         };
     };
   };

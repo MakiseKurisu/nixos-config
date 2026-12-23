@@ -1,3 +1,5 @@
+{ lib, ... }:
+
 {
   uci = {
     settings = {
@@ -7,7 +9,7 @@
             type = "mac80211";
             channel = "auto";
             band = "2g";
-            htmode = "HT20";
+            htmode = lib.mkDefault "HT20";
             country = "CN";
             cell_density = 0;
           };
@@ -15,7 +17,7 @@
             type = "mac80211";
             channel = "auto";
             band = "5g";
-            htmode = "HE160";
+            htmode = lib.mkDefault "HE160";
             country = "CN";
             cell_density = 0;
           };
@@ -32,10 +34,13 @@
           };
           default_radio1 = {
             device = "radio1";
+            ft_over_ds = false;
+            ieee80211r = true;
             network = "lan";
+            ocv = 1;
             mode = "ap";
             wds = 1;
-            encryption = "psk2";
+            encryption = "sae";
             ssid._secret = "lan_wifi_ssid";
             key._secret = "lan_wifi_password";
           };
