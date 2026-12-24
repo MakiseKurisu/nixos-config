@@ -280,9 +280,17 @@
           # Keep core settings in the UI: even a YAML name, URL, unit system
           # or inherited time zone locks editing of the Home zone.
           time_zone = null;
+          customize_glob = {
+            "sensor.xiaomi_*_noise_decibel_p_*".state_class = "measurement";
+            "sensor.chunmi_cn_*_tds_*_p_*".state_class = "measurement";
+            "sensor.chunmi_cn_*_filter_life_level_p_*".state_class = "measurement";
+          };
         };
         logger = {
           default = "warning";
+        };
+        recorder = {
+          purge_keep_days = 30;
         };
         template = [
           {
@@ -318,7 +326,7 @@
           }
         ];
       };
-      configWritable = true;
+      configWritable = false;
       customComponents = with pkgs.home-assistant-custom-components; [
         pkgs.home-assistant-custom-components.xiaomi_home
         tuya_local
