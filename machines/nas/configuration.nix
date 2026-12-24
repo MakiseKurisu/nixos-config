@@ -610,6 +610,7 @@
   networking.interfaces.eno1.useDHCP = false;
   networking.interfaces.eno2.useDHCP = false;
   networking.interfaces.enp7s0.useDHCP = false;
+  networking.wireguard.enable = false;
 
   # only enable those for xiaomi_home login
   # services.avahi.hostName = "homeassistant";
