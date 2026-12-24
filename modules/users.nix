@@ -357,6 +357,7 @@
                   ];
                 in
                 {
+                  "chat.welcomePage.agentsWindowGraphic" = "none";
                   "debug.console.fontFamily" = "'Source Code Pro', monospace";
                   "debug.javascript.unmapMissingSources" = true;
                   "diffEditor.ignoreTrimWhitespace" = false;
