@@ -68,7 +68,7 @@ in
     settings = {
       mwan3 = {
         globals.globals = {
-          mmx_mask = "0x3F00";
+          mmx_mask = "0x3F0000";
         };
         interface = {
           wan = mwanInterface;
