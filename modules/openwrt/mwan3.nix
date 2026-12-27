@@ -69,6 +69,7 @@ in
       mwan3 = {
         globals.globals = {
           mmx_mask = "0x3F0000";
+          source_routing = true;
         };
         interface = {
           wan = mwanInterface;
