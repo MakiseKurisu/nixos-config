@@ -20,35 +20,6 @@
         enable = true;
         size = 32;
       };
-      systemd.user = {
-        services = {
-          hyprlock = {
-            Unit = {
-              Description = "Hyprland's GPU-accelerated screen locking utility";
-
-              # When lock.target is stopped, stops this too:
-              PartOf = [ "lock.target" ];
-
-              # Delay lock.target until this service is ready:
-              Before = [ "lock.target" ];
-            };
-            Install = {
-              WantedBy = [ "lock.target" ];
-            };
-            Service = {
-              # systemd will consider this service started when hyprlock forks...
-              Type = "forking";
-
-              # ... and hyprlock will fork only after it has locked the screen.
-              ExecStart = "${lib.getExe pkgs.hyprlock} --grace 10";
-
-              # If hyprlock crashes, always restart it immediately:
-              Restart = "on-failure";
-              RestartSec = 0;
-            };
-          };
-        };
-      };
       programs = {
         hyprlock = {
           enable = true;
@@ -153,6 +124,10 @@
           enable = true;
           settings = {
             general = {
+              lock_cmd = "${lib.getExe' pkgs.procps "pidof"} -q hyprlock || ${lib.getExe pkgs.hyprlock} --grace 10";
+              before_sleep_cmd = "loginctl lock-session";
+              # Wait for Wayland to confirm that the session is locked.
+              inhibit_sleep = 3;
               after_sleep_cmd = "hyprctl dispatch dpms on";
             };
 

@@ -435,7 +435,6 @@
       capSysAdmin = true;
       openFirewall = true;
     };
-    systemd-lock-handler.enable = true;
     udisks2.enable = true;
     udev.extraRules = ''
       ACTION=="change" KERNEL=="card*", SUBSYSTEM=="drm", SUBSYSTEMS=="pci", DRIVERS=="i915", SYMLINK+="dri/card-intel"
