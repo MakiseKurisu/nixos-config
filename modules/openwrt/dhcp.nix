@@ -61,7 +61,7 @@
               "/amd1.protoducer.com/9.9.9.9"
               "/arm0.protoducer.com/9.9.9.9"
               "/arm1.protoducer.com/9.9.9.9"
-              "/feishu.cn/feishucdn.com/114.114.114.114"
+              "/feishu.cn/feishucdn.cn/feishucdn.com/114.114.114.114"
               "/dingtalk.com/cdngslb.com/114.114.114.114"
               "/bilibili.com/hdslb.com/114.114.114.114"
               "127.0.0.1#5354"
