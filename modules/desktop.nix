@@ -468,12 +468,12 @@
               blocklist = [ ];
               plugins_order = [ "deepfilternet#0" ];
               "deepfilternet#0" = {
-                attenuation-limit = 100.0;
+                attenuation-limit = 70.0;
                 min-processing-buffer = 0;
-                min-processing-threshold = -10.0;
+                min-processing-threshold = -15.0;
                 max-erb-processing-threshold = 30.0;
                 max-df-processing-threshold = 20.0;
-                post-filter-beta = 0.02;
+                post-filter-beta = 0.05;
               };
             };
           };
