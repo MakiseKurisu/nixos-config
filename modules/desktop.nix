@@ -147,7 +147,7 @@
       piper
       protonplus
       pwvucontrol
-      # qq
+      pkgs.mvs.tip.qq
       sc-controller
       selectdefaultapplication
       shotcut
@@ -159,7 +159,7 @@
       teams-for-linux
       ventoy-full
       virt-viewer
-      # wechat
+      wechat
       wemeet
       wev
       wlr-randr
@@ -364,8 +364,8 @@
         default_session.command =
           let
             greetdConfig = pkgs.writeText "greetd-config.lua" ''
-              hl.on("hyprland.start", function () 
-                hl.exec_cmd("${lib.getExe config.services.displayManager.regreet.package}; hyprctl dispatch exit")
+              hl.on("hyprland.start", function()
+                hl.exec_cmd("${lib.getExe config.services.displayManager.regreet.package}; hyprctl dispatch 'hl.dsp.exit()'")
               end)
               hl.animation({ leaf = "global", enabled = false })
               hl.config({
@@ -375,7 +375,6 @@
               })
               local mainMod = "SUPER"
               hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
-              hl.env("GSK_RENDERER", "ngl")
               hl.monitor({ output = "VGA-1", disabled = true })
               hl.monitor({ output = "HDMI-A-2", disabled = true })
             '';

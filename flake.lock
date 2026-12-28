@@ -68,11 +68,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796531802,
-        "narHash": "sha256-+nReW9+RcOIYXKHUa+m5IqMbUGK+EZjpd1BUzhmW5b4=",
+        "lastModified": 1798379587,
+        "narHash": "sha256-j0uGuRRORJIchOcBw1/06AR+0T2idoqSL1+RKg534Ok=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "5c6bfac978daf0f4a5654229381c03e61343229e",
+        "rev": "c122f642a321c80f75ddc9d0748c347c5c77b03c",
         "type": "github"
       },
       "original": {
@@ -156,11 +156,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796465000,
-        "narHash": "sha256-hCvvJHIIXqLkWF3s8ea3wXsDV8QvGEtaSucBEtKTRHg=",
-        "rev": "c8885d2a398f53541d10ffc942829889bb43c941",
+        "lastModified": 1798352418,
+        "narHash": "sha256-ZZI40bYIc4BuVMagv0r8nLzPBWUUTBWz1ezHqzHd51Q=",
+        "rev": "6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.1344.c8885d2a398f/nixexprs.tar.zst?lastModified=1796465000&rev=c8885d2a398f53541d10ffc942829889bb43c941"
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.3765.6aa7b2cef3e5/nixexprs.tar.zst?lastModified=1798352418&rev=6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957"
       },
       "original": {
         "type": "tarball",
@@ -294,10 +294,10 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1796734190,
-        "narHash": "sha256-bGxo2Ud7jof0mJNZMkXgYXzPSwkuRazXjrSrh2JzZVk=",
+        "lastModified": 1798468692,
+        "narHash": "sha256-nqbnUT/LX8sy7cIbn4+pQXvvsNM+mTQyJv1HtGGpCBA=",
         "type": "tarball",
-        "url": "https://mirror.sjtu.edu.cn/omniflake/releases/omniflake-5f55f07a9fb4-6c411db8.tar.gz"
+        "url": "https://ftp.sjtu.edu.cn/omniflake/releases/omniflake-36290741fa3e-6c411db8.tar.gz"
       },
       "original": {
         "type": "tarball",
