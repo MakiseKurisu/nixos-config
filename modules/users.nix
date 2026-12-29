@@ -377,6 +377,7 @@
                   "git.confirmSync" = false;
                   "git.enableSmartCommit" = true;
                   "git.replaceTagsWhenPull" = true;
+                  "git.terminalGitEditor" = true;
                   "github.copilot.chat.customOAIModels" = {
                     "Claude-Sonnet-4.5" = {
                       url = "https://api.poe.com/v1/";
