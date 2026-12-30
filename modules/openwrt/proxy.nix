@@ -46,7 +46,7 @@
       # add blizzard korean IP
       nft "add element inet fw4 proxy_bypass { 117.52.34.0/22 }"
       # add blizzard taiwan IP
-      nft "add element inet fw4 blackhole { 5.42.160.0/21 }"
+      nft "add element inet fw4 proxy_bypass { 5.42.160.0/21 }"
       # add routing rules
       nft "add rule inet fw4 mangle_output meta l4proto tcp ip daddr @gfwlist counter ct mark set $GFW_MARK"
       nft "add rule inet fw4 mangle_output meta l4proto tcp ip daddr @gfwlist counter meta mark set ct mark"

@@ -81,47 +81,46 @@ in
           "00_bnet_kr_login" = {
             proto = "all";
             dest_ip = "117.52.34.0/23";
-            sticky = true;
-            use_policy = "wwan0_wan";
+            use_policy = "wan_wwan0";
             family = "ipv4";
           };
           "00_bnet_kr_game" = {
             proto = "all";
             dest_ip = "117.52.36.0/23";
-            sticky = true;
-            use_policy = "wwan0_wan";
+            use_policy = "wan_wwan0";
+            family = "ipv4";
+          };
+          "00_bnet_tw" = {
+            proto = "all";
+            dest_ip = "5.42.160.0/21";
+            use_policy = "unreachable";
             family = "ipv4";
           };
           "00_vivox" = {
             proto = "all";
             dest_ip = "85.236.96.0/23";
-            sticky = true;
-            use_policy = "wwan0_wan";
+            use_policy = "wan_wwan0";
             family = "ipv4";
           };
           "01_mwan_fast" = {
             proto = "all";
             src_ip = "192.168.9.4";
-            sticky = true;
-            use_policy = "wwan0_wan";
+            use_policy = "wan_wwan0";
             family = "ipv4";
           };
           "01_mwan_slow" = {
             proto = "all";
             src_ip = "192.168.9.5";
-            sticky = true;
             use_policy = "wan_wwan0";
             family = "ipv4";
           };
           "99_default" = {
             proto = "all";
-            sticky = false;
             use_policy = "wan_wwan0";
             family = "ipv4";
           };
           "99_unreachable" = {
             proto = "all";
-            sticky = false;
             use_policy = "unreachable";
             family = "ipv6";
           };
