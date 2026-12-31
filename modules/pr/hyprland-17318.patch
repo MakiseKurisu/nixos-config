@@ -1,0 +1,91 @@
+Backport of https://github.com/hyprwm/Hyprland/pull/17318 by fxzzi to 0.57.2:
+  94cced13579f4a39dde8edcbf1d7e9750a228e17 input: fix cursor escaping pointer constraints
+  06420ba2d2050ef5864f5f27046ebb87519b1762 input: don't unconstrain pointer on device removal
+
+Use the 0.57.2 input manager paths and g_pSeatManager API.
+
+--- a/src/managers/input/InputManager.cpp
++++ b/src/managers/input/InputManager.cpp
+@@ -246,6 +246,14 @@
+     g_pSeatManager->setPointerFocus(surface, local);
+ }
+
++bool CInputManager::applyPointerConstraints(uint32_t time, const Vector2D& coords) {
++    if (!m_pointerConstraints.apply(time, coords))
++        return false;
++
++    m_lastCursorPosFloored = getMouseCoordsInternal().floor();
++    return true;
++}
++
+ void CInputManager::mouseMoveUnified(uint32_t time, bool refocus, bool mouse, std::optional<Vector2D> overridePos, bool pointerOnly) {
+     if (!pointerOnly)
+         m_lastInputMouse = mouse;
+@@ -315,7 +323,7 @@
+         !SKIP_CURSOR_FRAME_SCHEDULE)
+         CURSOR_MONITOR->scheduleFrame(Aquamarine::IOutput::AQ_SCHEDULE_CURSOR_MOVE);
+
+-    if (!pointerOnly && m_pointerConstraints.apply(time, mouseCoords))
++    if (!pointerOnly && applyPointerConstraints(time, mouseCoords))
+         return;
+
+     if (!pointerOnly && PMONITOR != Desktop::focusState()->monitor() && (*PMOUSEFOCUSMON || refocus) && m_forcedFocus.expired())
+@@ -367,7 +375,7 @@
+         }
+
+         g_pSeatManager->setPointerFocus(foundSurface, surfaceCoords);
+-        if (!pointerOnly && !m_pointerConstraints.apply(time, mouseCoords))
++        if (!pointerOnly && !applyPointerConstraints(time, mouseCoords))
+             g_pSeatManager->sendPointerMotion(time, surfaceCoords);
+
+         return;
+@@ -663,7 +671,7 @@
+             if (FOLLOWMOUSE != 0 || pFoundWindow == Desktop::focusState()->window())
+                 g_pSeatManager->setPointerFocus(foundSurface, surfaceLocal);
+
+-            if (g_pSeatManager->m_state.pointerFocus == foundSurface && !m_pointerConstraints.apply(time, mouseCoords))
++            if (g_pSeatManager->m_state.pointerFocus == foundSurface && !applyPointerConstraints(time, mouseCoords))
+                 g_pSeatManager->sendPointerMotion(time, surfaceLocal);
+
+             m_lastFocusOnLS = false;
+@@ -712,7 +720,7 @@
+
+     if (!overridePos.has_value()) {
+         g_pSeatManager->setPointerFocus(foundSurface, surfaceLocal);
+-        if (!m_pointerConstraints.apply(time, mouseCoords))
++        if (!applyPointerConstraints(time, mouseCoords))
+             g_pSeatManager->sendPointerMotion(time, surfaceLocal);
+     }
+ }
+@@ -1583,9 +1591,6 @@
+
+     g_pSeatManager->setMouse(!m_pointers.empty() ? m_pointers.front() : nullptr);
+
+-    if (!g_pSeatManager->m_mouse.expired())
+-        unconstrainMouse();
+-
+     removeFromHIDs(mouse);
+ }
+
+--- a/src/managers/input/InputManager.hpp
++++ b/src/managers/input/InputManager.hpp
+@@ -271,6 +271,7 @@
+
+     uint32_t           m_capabilities = 0;
+
++    bool               applyPointerConstraints(uint32_t time, const Vector2D& coords);
+     void               mouseMoveUnified(uint32_t, bool refocus = false, bool mouse = false, std::optional<Vector2D> overridePos = std::nullopt, bool pointerOnly = false);
+     void               recheckMouseWarpOnMouseInput();
+
+--- a/src/managers/input/PointerConstraintController.cpp
++++ b/src/managers/input/PointerConstraintController.cpp
+@@ -202,7 +202,8 @@
+         return false;
+
+     const auto REGION  = RULEWINDOW ? CRegion(*RULEBOX) : NATIVE->logicConstraintRegion();
+-    const auto CLOSEST = REGION.closestPoint(position);
++    const auto FLOORED = position.floor();
++    const auto CLOSEST = REGION.containsPoint(FLOORED) ? position : REGION.closestPoint(FLOORED);
+
+     // A window rule confines to the window, not to whichever child currently
+     // has pointer focus. Native constraints still take precedence on entry.

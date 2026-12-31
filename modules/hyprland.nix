@@ -7,6 +7,15 @@
 }:
 
 {
+  # Backport https://github.com/hyprwm/Hyprland/pull/17318 for the pinned compositor.
+  nixpkgs.overlays = [
+    (_: prev: {
+      hyprland = prev.hyprland.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ lib.optional (old.version == "0.57.2") ./pr/hyprland-17318.patch;
+      });
+    })
+  ];
+
   security.pam.services.hyprlock = { };
   home-manager.users.excalibur =
     { pkgs, ... }@inputs':
@@ -399,20 +408,6 @@
               match = {
                 class = "^(Pinentry)$";
                 title = "^(.*)$";
-              };
-              stay_focused = true;
-            }
-            {
-              match = {
-                class = "^(heroesofthestorm_x64\\.exe)$";
-                title = "^(Heroes of the Storm)$";
-              };
-              stay_focused = true;
-            }
-            {
-              match = {
-                class = "^(steam_app_default)$";
-                title = "^(Heroes of the Storm)$";
               };
               stay_focused = true;
             }
