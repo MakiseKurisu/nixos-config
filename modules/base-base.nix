@@ -51,9 +51,11 @@
         (lib.mkIf (pkgs.stdenv.hostPlatform.system != "x86_64-linux") "x86_64-linux")
       ];
       substituters = lib.mkBefore [
+        "https://makisekurisu.cachix.org"
         "https://radxa.cachix.org"
       ];
       trusted-public-keys = [
+        "makisekurisu.cachix.org-1:NiUtD9EnZ8WwRRCT4Nkq97D+WG+I8yep+nQJ30xsZdE="
         "radxa.cachix.org-1:Jc5T8fpq3URBLeKKHER2PxcuAd74iPMiW6TOb1M1yPc="
       ];
       trusted-users = [
