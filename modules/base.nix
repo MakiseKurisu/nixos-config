@@ -75,6 +75,8 @@
   services.udev.extraRules = ''
     # disable USB auto suspend for Logitech, Inc. products
     ACTION=="bind", SUBSYSTEM=="usb", ENV{ID_USB_VENDOR_ID}=="046d", TEST=="power/control", ATTR{power/control}="on"
+    # disable USB auto suspend for RDMCTMZT Alice 98
+    ACTION=="bind", SUBSYSTEM=="usb", ENV{ID_USB_VENDOR_ID}=="36b0", ENV{ID_USB_MODEL_ID}=="300b", TEST=="power/control", ATTR{power/control}="on"
     # Allow user access for WinChipHead devices
     ACTION=="bind", SUBSYSTEM=="usb", ENV{ID_USB_VENDOR_ID}=="1a86", GROUP="wheel"
     # Allow user access for Qualcomm QDL devices
@@ -96,6 +98,7 @@
       enable = lib.mkDefault true;
       postStart = ''
         ${lib.getExe' config.systemd.package "udevadm"} trigger -c bind -s usb -a idVendor=046d
+        ${lib.getExe' config.systemd.package "udevadm"} trigger -c bind -s usb -a idVendor=36b0 -a idProduct=300b
       '';
     };
   };
