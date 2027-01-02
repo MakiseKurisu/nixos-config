@@ -8,7 +8,7 @@
     settings = {
       dnsproxy.dnsproxy = {
         global = {
-          enabled = 1;
+          enabled = true;
           listen_addr = [ "127.0.0.1" ];
           listen_port = [ "5354" ];
           timeout = "3s";
@@ -43,7 +43,7 @@
             dnsforwardmax = 1000;
             cachesize = 10000;
             strictorder = true;
-            noresolv = false;
+            noresolv = true;
             allservers = false;
             address = [
               "/time.android.com/203.107.6.88"
@@ -57,15 +57,9 @@
               "/protoducer.com/192.168.9.6"
               "/vamrs.org/192.168.2.1"
               "/vpndns.net/192.99.42.52"
-              "/amd0.protoducer.com/9.9.9.9"
-              "/amd1.protoducer.com/9.9.9.9"
-              "/arm0.protoducer.com/9.9.9.9"
-              "/arm1.protoducer.com/9.9.9.9"
-              "/feishu.cn/feishucdn.cn/feishucdn.com/114.114.114.114"
-              "/dingtalk.com/cdngslb.com/114.114.114.114"
-              "/bilibili.com/hdslb.com/114.114.114.114"
-              "127.0.0.1#5354"
-              "9.9.9.9"
+              "/amd0.protoducer.com/amd1.protoducer.com/arm0.protoducer.com/arm1.protoducer.com/#"
+              "114.114.114.114"
+              "114.114.115.115"
             ];
             rebind_domain = [
               "protoducer.com"

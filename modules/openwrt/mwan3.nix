@@ -7,9 +7,6 @@ let
       "qq.com"
       "bilibili.com"
     ];
-    flush_conntrack = [
-      "ifup"
-    ];
     initial_state = "online";
     family = "ipv4";
     track_method = "ping";

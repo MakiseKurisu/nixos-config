@@ -99,7 +99,7 @@
 
       sh /etc/proxy/gfwlist2dnsmasq.sh -d 127.0.0.1 -p 5353 --nftset4 gfwlist --nftset6 gfwlist6 --exclude-domain-file /tmp/whitelist.conf --extra-domain-file /tmp/gfwlist.conf -o /etc/dnsmasq.d/gfwlist.conf
       grep -v "^\s*$" /tmp/blocklist.conf | sed "s/\(.*\)/address=\/\1\/127.0.0.1/g" >/etc/dnsmasq.d/blocklist.conf
-      grep -v "^\s*$" /etc/proxy/game.conf | sed "s/\(.*\)/server=\/\1\/127.0.0.1#5353/g" >/etc/dnsmasq.d/game.conf
+      grep -v "^\s*$" /etc/proxy/game.conf | sed "s/\(.*\)/server=\/\1\/#/g" >/etc/dnsmasq.d/game.conf
       grep -v "^\s*$" /etc/proxy/game.conf | sed "s/\(.*\)/nftset=\/\1\/4#inet#fw4#game,6#inet#fw4#game6/g" >>/etc/dnsmasq.d/game.conf
       service dnsmasq restart
     '';
